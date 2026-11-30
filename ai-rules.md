@@ -1,38 +1,115 @@
----
-title: AI规则
-nav:
-  title: 开始
-  order: 1
-group:
-  title: 指南
-  order: 1
-order: 2
----
-
 # AI规则
 
-把这份规则和需求、目标页面或已有 Demo 一起交给 AI。
+用这份规则生成或调整江南布衣供应链 PC 界面 Demo。把需求、目标页面和现有 Demo 一起交给 AI。文中的尺寸以 px 表示。组件的状态、尺寸、API 和示例以各自的文档为准。
 
-<a class="ai-rules-download" href="/ai-rules.md" download="江南布衣供应链设计系统-AI规则.md">下载 江南布衣供应链设计系统-AI规则.md</a>
+## 1. 先确定页面和任务
 
-## 先明确任务
+1. 写清谁在什么场景用、先看什么、要完成什么、完成后去哪里。把主任务放在容易找到的位置。
+2. 修改已有页面时，从用户本轮要求和最新确认的 Demo 接续，复用同一页面上相同角色的布局和交互。正式组件以[江南布衣供应链设计系统](https://supply-chain-pds.zjhyydg.com/guide/)现行规范为准。
+3. 完全复用就直接使用已有组件。部分复用交代改了哪一处。新增组合说清入口、可操作范围、状态与操作后的结果。发现规范、参考图或旧稿冲突时，按本轮已确认要求和最新规范处理，影响流程的歧义集中提问。
+4. 字段、权限、数据来源、统计口径和跳转条件来自需求。演示用合成数据并标明假设；缺少真实来源时保留适用的空值或待确认状态。实际内容只保留理解、导航与操作所需的信息。
 
-- 根据需求写清页面要解决的问题、谁会使用、先看什么、能做什么。改已有页面时，以当前任务和最新版 Demo 为先，保留已确认的业务行为。
-- 业务名称、字段、取值、权限、状态与跳转来自需求资料。演示使用合成数据，区分已确认行为与演示假设。缺少依据且影响流程时，列出问题供确认。
+## 2. 页面结构、卡片与间距
 
-## 设计与实现
+- 页面先分区，再排模块与卡内信息。工作台常见顺序是筛选与模块锚点、总览、各模块统计与明细。卡内按标题、主数据、辅助数据或比例条、明细与操作组织。同类卡片对齐标题、主数基线与首行。
+- 供应链工作台使用暖灰页面底色 `surface.page`（`#F4F3F0`），业务外卡用 `surface.panel`（80% 白底、0px 圆角），常态平铺、无描边和装饰性投影。只有卡片底色半透明。正文、数据及明细放在卡内，底色上可留少量说明和模块标题。输入控件及弹层使用实白 `surface.container`。需要分组时先用信息层级和留白，再用 `border-subtle`（`#E5E5E5`）表达有意义的分隔。
+- 工作台桌面共用四等份栅格，按内容选 `1+1+1+1`、`2+1+1`、`2+2`、`1+3` 或 `4`，并可调换顺序。跨栏卡包含跨过的槽宽，同行等高，相邻模块对齐同一组列边界。优先给宽表和长信息足够宽度。窄窗换行或堆叠，保留阅读顺序，宽表只在自身容器内横滚。
+- 通用间距用 4 / 8 / 16 / 24 / 32。4 用于紧密关联，8 用于组内，16 用于常规内边距，24 用于关联模块分隔，32 用于区段切换。工作台常用模块间 32、外卡内边距与卡间槽 16、筛选控件间 8。比例条到状态列表留 16，由一侧负责。6、12 等精细间距只在已有组件或明确定义的紧凑关系中沿用。
+- 检查整页、卡内和表内三个层级。纵横空隙由相邻关系中的一方统一控制。长文案先换行或调列宽，同层元素的基线、间距和高度保持一致。
 
-- 先在[组件文档](https://supply-chain-pds.zjhyydg.com/components/button/)找相同职责、结构与状态，再组合页面。完全复用时直接沿用；部分复用只说明差异；新组合要说清触发位置、状态和结果。
-- [颜色](https://supply-chain-pds.zjhyydg.com/foundation/colors/)、[排版](https://supply-chain-pds.zjhyydg.com/foundation/typography/)和[间距](https://supply-chain-pds.zjhyydg.com/foundation/spacing/)按语义选 Token。工作台的暖灰背景、无描边业务卡、共享四等份栅格和数据层级见[工作台规范](https://supply-chain-pds.zjhyydg.com/foundation/workbench/)。
-- 页面使用易读的中文和明确的动作名称。先调整分组、宽度和换行；需要截断时让用户能按需看全文。短说明按[提示规则](https://supply-chain-pds.zjhyydg.com/components/tooltip/#选择提示方式)组织，必须提前知道的内容就近展示。
+参考[工作台与看板页面](https://supply-chain-pds.zjhyydg.com/foundation/workbench/)及[间距规范](https://supply-chain-pds.zjhyydg.com/foundation/spacing/)。
 
-## 做出能操作的 Demo
+## 3. 颜色、排版与数字
 
-- 真正实现任务涉及的筛选、清除、排序、分页、跳转、编辑或状态切换。把静态数据和可操作入口分清，检查点击区及相邻留白。
-- 表格对齐与横滚按 [Table](https://supply-chain-pds.zjhyydg.com/components/table/)；明细弹窗、行操作和跟进编辑按[明细与异常跟进](https://supply-chain-pds.zjhyydg.com/patterns/workbench-details/)。
-- 按场景提供禁用、加载、空数据、无搜索结果或错误。为实际入口保留[键盘焦点](https://supply-chain-pds.zjhyydg.com/foundation/focus/)，检查打开、操作、关闭和焦点返回。
+优先绑定语义 Token 和组件 Token。色板值可用于理解和校对，具体交互状态读组件示例。
 
-## 交付前自查
+| 信息角色 | 现行颜色 |
+| --- | --- |
+| 重要标题、主题墨色、主数据 | `text-strong` · `#111111` |
+| 标题、列表标题 | `text-title` · `#262626` |
+| 正文 | `text-primary` · `#434343` |
+| 次级正文、普通链接 | `text-secondary` / `link.default` · `#595959` |
+| 辅助说明、弱化信息、输入占位 | `text-tertiary` · `#8C8C8C` |
+| 异常或风险 / 跟进或警示 / 完成或按时 / 明确信息与操作 | Danger `#A3383D` / Warning `#B77928` / Success `#4F7754` / Info `#4263A0` |
 
-- 工作台检查 1440px、1920px 和目标窗口，逐区看标题、统计卡、明细表、长文案和浮层。窄窗检查横滚末列和吸顶遮挡。
-- 实际点一遍主要流程及相邻空白，核对读数、跳转、保存回显与键盘操作。交付时说明复用的页面或组件、实测尺寸与状态，以及尚未验证的事项。
+功能色只落在有语义的数值、标签、比例条段或操作上。以「风险数 / 总数」为例，仅风险数用风险色。图标按自己的语义和交互 Token 取色。状态同时用文字表达。
+
+常规中文正文用 14 / 22、400，强调用 500。中文字体首选 PingFang SC，沿用系统字体栈；数字角色用现有数字字体栈和等宽数字。工作台按下表选用角色。
+
+| 工作台信息角色 | 字号 / 行高 / 字重 |
+| --- | --- |
+| 总览主指标 | 36 / 44 / 300 |
+| 模块核心数据 | 28 / 36 / 300 |
+| 处理状态统计 | 24 / 32 / 300 |
+| 独立次级统计 | 20 / 28 / 300 |
+| 卡内紧凑细分 | 16 / 24 / 400 |
+| 模块标题 | 16 / 24 / 500 |
+| 卡片标题 | 14 / 22 / 500 |
+| 列表标题、正文、表头、明细与常规操作 | 12 / 18 / 400 |
+| 异常简述 | 10 / 14 / 400 |
+
+- 工作台统计数值 ≥20px 时，用样式在数值和中文业务单位间留 4px。小于 20px 时连续显示，如「12款」。比较型数字保持等宽。表格中的金额、数量、比例、日期和时间右对齐；具体精度、格式和时区按业务。
+- 概览允许按规则缩写大数，并提供完整值。明细、精确金额与导出保留实际值。缺失值、未接入值或分母为零时用半角短横 `-`；真实零计数为 `0`，有效分母下的零比例为 `0%`。
+- 中文名称允许自然换行，排序列与日期列口径一致。文本输入和搜索保留中文输入法组合输入，组合完成后再提交、检索或校验。
+
+参考[颜色](https://supply-chain-pds.zjhyydg.com/foundation/colors/)、[排版与数字](https://supply-chain-pds.zjhyydg.com/foundation/typography/)及[中文优先](https://supply-chain-pds.zjhyydg.com/guide/chinese-first/)。
+
+## 4. 交互、提示与可达性
+
+- 先画出真实点击区。筛选框的标题、值和展开图标一起打开选项，清除独立操作。工作台常用 32px 白底筛选控件。可点击统计值或整行在热区内响应，展示数值和相邻留白保持普通光标。检查移入、移出、按下、键盘焦点及选中态，字号、字重和组件几何保持稳定。
+- 模块锚点用于同页定位，当前项黑底白字。跳转和滚动跟随考虑实际吸顶区高度，确保标题露出。需要切换同一区域的内容时选 Tabs。比例条与对应状态列表使用同一口径，段与状态能相互对照。
+- 表格按列对齐，排序保留列宽，固定操作列和表头在横纵滚动时仍可用。适用时使用浅色表头、细行线与同类商品单元格。确实截断时才显示全文提示。工作台的带图页面明细 96px、带图弹窗明细 80px、紧凑明细 48px，按结构选择；波段进度矩阵按自己的行列关系排版。
+- 必须在操作前知道的条件、影响或填法直接写在附近。补充解释选 Tooltip，含结构化内容或轻量操作选 Popover，提交结果按任务选择 Message 或 Notification。指标说明贴所属标题，写清对象和判定范围。
+- 模态容器按标题、可滚动内容区、操作区组织。阅读型长列表优先定位标题，编辑型先到首个可填字段。关闭后把焦点交还原触发处；列表内编辑回来定位该行。按任务安排禁用、加载、空数据、筛选无结果与错误。
+- 表单焦点用现有 1px 内描边颜色；其他控件沿用自身键盘可见状态。Tab 顺序符合阅读和操作路径。键盘用户也能打开提示、操作及关闭浮层。鼠标与键盘的反馈均遵循组件定义。
+
+参考[焦点与键盘](https://supply-chain-pds.zjhyydg.com/foundation/focus/)及[明细与异常跟进](https://supply-chain-pds.zjhyydg.com/patterns/workbench-details/)。
+
+## 5. 组件选用
+
+按任务目的选用。尺寸、变体、状态矩阵、具体交互和 API 进入链接查阅。
+
+| 需要做什么 | 使用组件 |
+| --- | --- |
+| 执行保存、提交、确认、取消或打开任务 | [Button](https://supply-chain-pds.zjhyydg.com/components/button/) |
+| 去另一个页面、资源或页内位置 | [Link](https://supply-chain-pds.zjhyydg.com/components/link/) |
+| 补充可识别的图形、状态或操作符号 | [Icon](https://supply-chain-pds.zjhyydg.com/components/icon/) |
+| 搭页面头部、侧栏、内容区与底部 | [Layout](https://supply-chain-pds.zjhyydg.com/components/layout/) |
+| 排列共享列宽和跨栏区块 | [Grid](https://supply-chain-pds.zjhyydg.com/components/grid/) |
+| 排按钮组、字段组、标签等同组间距 | [Space](https://supply-chain-pds.zjhyydg.com/components/space/) |
+| 分隔确有必要区分的内容或操作组 | [Divider](https://supply-chain-pds.zjhyydg.com/components/divider/) |
+| 在信息架构中切换导航目的地 | [Menu](https://supply-chain-pds.zjhyydg.com/components/menu/) |
+| 表达当前页面层级并返回上级 | [Breadcrumb](https://supply-chain-pds.zjhyydg.com/components/breadcrumb/) |
+| 在同一区域切换同级内容 | [Tabs](https://supply-chain-pds.zjhyydg.com/components/tabs/) |
+| 告知多步骤流程到哪一步 | [Steps](https://supply-chain-pds.zjhyydg.com/components/steps/) |
+| 切换同一数据集的不同页 | [Pagination](https://supply-chain-pds.zjhyydg.com/components/pagination/) |
+| 组装字段标签、帮助、错误、控件及只读展示 | [Field](https://supply-chain-pds.zjhyydg.com/components/field/) |
+| 输入文本、编码或备注 | [Input / TextArea](https://supply-chain-pds.zjhyydg.com/components/input/) |
+| 输入可计算且需要范围或步长的数值 | [InputNumber](https://supply-chain-pds.zjhyydg.com/components/input-number/) |
+| 从扁平预设列表搜索或选择一项、多项 | [Select](https://supply-chain-pds.zjhyydg.com/components/select/) |
+| 按父子关系选择一条或多条完整路径 | [Cascader](https://supply-chain-pds.zjhyydg.com/components/cascader/) |
+| 保持可见的层级节点，支持展开、查看或选择 | [Tree](https://supply-chain-pds.zjhyydg.com/components/tree/) |
+| 选择日期、日期时间、周期或范围 | [DatePicker / DateRangePicker](https://supply-chain-pds.zjhyydg.com/components/date-picker/) |
+| 从互斥项选择一个 | [Radio](https://supply-chain-pds.zjhyydg.com/components/radio/) |
+| 同时选多项，或确认独立协议 | [Checkbox](https://supply-chain-pds.zjhyydg.com/components/checkbox/) |
+| 立即开启或关闭独立设置 | [Switch](https://supply-chain-pds.zjhyydg.com/components/switch/) |
+| 选择或拖拽文件并展示上传进度和结果 | [Upload](https://supply-chain-pds.zjhyydg.com/components/upload/) |
+| 承载同一主题的一组内容或统计 | [Card](https://supply-chain-pds.zjhyydg.com/components/card/) |
+| 展示可排序、筛选、展开或固定列的记录 | [Table](https://supply-chain-pds.zjhyydg.com/components/table/) |
+| 标明状态、分类或已选条件 | [Tag](https://supply-chain-pds.zjhyydg.com/components/tag/) |
+| 显示图片、加载占位或图片预览 | [Image](https://supply-chain-pds.zjhyydg.com/components/image/) |
+| 解释区域为何无内容并提供恢复入口 | [Empty](https://supply-chain-pds.zjhyydg.com/components/empty/) |
+| 数据加载时预留与完成态对应的内容结构 | [Skeleton](https://supply-chain-pds.zjhyydg.com/components/skeleton/) |
+| 局部短说明或截断全文 | [Tooltip](https://supply-chain-pds.zjhyydg.com/components/tooltip/) |
+| 锚定控件展示结构化内容、筛选或低风险确认 | [Popover](https://supply-chain-pds.zjhyydg.com/components/popover/) |
+| 保留背景上下文查看侧边详情或编辑 | [Drawer](https://supply-chain-pds.zjhyydg.com/components/drawer/) |
+| 集中进行确认、编辑或必须完成的任务 | [Dialog](https://supply-chain-pds.zjhyydg.com/components/dialog/) |
+| 短暂反馈刚完成的操作 | [Message](https://supply-chain-pds.zjhyydg.com/components/message/) |
+| 展示更完整、需要多停留一会的反馈 | [Notification](https://supply-chain-pds.zjhyydg.com/components/notification/) |
+
+## 6. 生成与验收
+
+1. 先做可操作的主流程，再补适用的分支与状态。最少用实际示例数据验证一次筛选到明细、从明细到查看或编辑、保存后回显等本任务涉及的路径。
+2. 工作台按 1440px、1920px 和实际使用窗口检查。逐区看层级、同类对齐、长文案、三位数标签、弹窗与表格。窄窗横滚应能到最末列，吸顶区不得挡住标题和操作。
+3. 实点入口及旁边的普通区域，核对清除、排序、分页、关闭、键盘焦点及空数据反馈。用中文输入法测试涉及录入或搜索的路径。
+4. 交付可打开的 Demo，附上复用的组件或组合、验证的浏览器与尺寸、实际操作结果及待确认项。涉及 Safari 时，用 Safari 实测关键流程并单列结果。
