@@ -11,7 +11,9 @@ order: 2
 
 # AI规则
 
-把这份规则和需求、目标页面或已有 Demo 一起交给 AI。<a href="/ai-rules.md" download="江南布衣供应链设计系统-AI规则.md">下载 Markdown</a>
+把这份规则和需求、目标页面或已有 Demo 一起交给 AI。
+
+<a class="ai-rules-download" href="/ai-rules.md" download="江南布衣供应链设计系统-AI规则.md">下载 江南布衣供应链设计系统-AI规则.md</a>
 
 ## 先明确任务
 
