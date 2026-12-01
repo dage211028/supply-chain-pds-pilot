@@ -2,6 +2,8 @@
 
 用这份规则生成或调整江南布衣供应链 PC 界面 Demo。把需求、目标页面和现有 Demo 一起交给 AI。文中的尺寸以 px 表示。组件的状态、尺寸、API 和示例以各自的文档为准。
 
+> AI规则说明如何生成或调整界面 Demo。若要查找可复用的场景规则、页面模式、任务规格模板和验收案例，或把项目实践沉淀为规则，请从[设计实践](https://supply-chain-pds.zjhyydg.com/playhook/)进入。
+
 ## 1. 先确定页面和任务
 
 1. 写清谁在什么场景用、先看什么、要完成什么、完成后去哪里。把主任务放在容易找到的位置。
@@ -64,6 +66,8 @@
 - 必须在操作前知道的条件、影响或填法直接写在附近。补充解释选 Tooltip，含结构化内容或轻量操作选 Popover，提交结果按任务选择 Message 或 Notification。指标说明贴所属标题，写清对象和判定范围。
 - 模态容器按标题、可滚动内容区、操作区组织。遮罩覆盖整个浏览器可视区域，隐藏背景滚动条并锁定背景滚动，保留原滚动位置和布局空间，确保页面内容与固定顶栏不横跳。弹窗内正文和表格仍可滚动。嵌套时，关闭最后一层才恢复背景滚动条及滚动能力。参照 [Dialog 模态浮层通用标准](https://supply-chain-pds.zjhyydg.com/components/dialog/#模态浮层通用标准)。阅读型长列表优先定位标题，编辑型先到首个可填字段。关闭后把焦点交还原触发处；列表内编辑回来定位该行。按任务安排禁用、加载、空数据、筛选无结果与错误。
 - 表单焦点用现有 1px 内描边颜色；其他控件沿用自身键盘可见状态。Tab 顺序符合阅读和操作路径。键盘用户也能打开提示、操作及关闭浮层。鼠标与键盘的反馈均遵循组件定义。
+- 用真实结果区分加载、无数据、筛选无结果、请求失败与无权限，并按实际可用动作引导下一步。见 [Empty 按真实结果选择反馈](https://supply-chain-pds.zjhyydg.com/components/empty/#按真实结果选择反馈)。
+- 状态和风险同时提供可识别线索；字段错误就地指出问题与已知修正方式；非模态动态反馈应能被辅助技术感知并保留当前焦点。见[状态信息与颜色](https://supply-chain-pds.zjhyydg.com/foundation/colors/#状态信息与颜色)、[字段错误与修正](https://supply-chain-pds.zjhyydg.com/components/field/#字段错误与修正)、[状态反馈与焦点](https://supply-chain-pds.zjhyydg.com/components/message/#状态反馈与焦点)。
 
 参考[焦点与键盘](https://supply-chain-pds.zjhyydg.com/foundation/focus/)、[Link 页内模块定位](https://supply-chain-pds.zjhyydg.com/components/link/#页内模块定位)与 [Pagination 表格分页](https://supply-chain-pds.zjhyydg.com/components/pagination/#表格分页)。
 
