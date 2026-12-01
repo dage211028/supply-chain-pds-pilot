@@ -17,7 +17,7 @@
 - 通用间距用 4 / 8 / 16 / 24 / 32。4 用于紧密关联，8 用于组内，16 用于常规内边距，24 用于关联模块分隔，32 用于区段切换。工作台常用模块间 32、外卡内边距与卡间槽 16、筛选控件间 8。比例条到状态列表留 16，由一侧负责。6、12 等精细间距只在已有组件或明确定义的紧凑关系中沿用。
 - 检查整页、卡内和表内三个层级。纵横空隙由相邻关系中的一方统一控制。长文案先换行或调列宽，同层元素的基线、间距和高度保持一致。
 
-参考[工作台与看板页面](https://supply-chain-pds.zjhyydg.com/foundation/workbench/)及[间距规范](https://supply-chain-pds.zjhyydg.com/foundation/spacing/)。
+参考 [Layout](https://supply-chain-pds.zjhyydg.com/components/layout/#数据页面的区域顺序)、[Grid](https://supply-chain-pds.zjhyydg.com/components/grid/#数据卡片的四等份栅格)、[Card](https://supply-chain-pds.zjhyydg.com/components/card/#数据面板)与[间距](https://supply-chain-pds.zjhyydg.com/foundation/spacing/#数据页面间距)。
 
 ## 3. 颜色、排版与数字
 
@@ -58,13 +58,13 @@
 
 - 先画出真实点击区。筛选框的标题、值和展开图标一起打开选项，清除独立操作。工作台常用 32px 白底筛选控件。可点击统计值或整行在热区内响应，展示数值和相邻留白保持普通光标。检查移入、移出、按下、键盘焦点及选中态，字号、字重和组件几何保持稳定。
 - 模块锚点用于同页定位，当前项黑底白字。跳转和滚动跟随考虑实际吸顶区高度，确保标题露出。需要切换同一区域的内容时选 Tabs。比例条与对应状态列表使用同一口径，段与状态能相互对照。
-- 表格按列对齐，排序保留列宽，固定操作列和表头在横纵滚动时仍可用。适用时使用浅色表头、细行线与同类商品单元格。确实截断时才显示全文提示。工作台的带图页面明细 96px、带图弹窗明细 80px、紧凑明细 48px，按结构选择；波段进度矩阵按自己的行列关系排版。
-- 表格弹窗先按可读列宽加内容区左右内边距增宽。实际宽度上限取场景上限与扣除安全留白后的可用视口宽度中的较小值。成衣工作台 1.1 的异常明细用浏览器可视宽度的 90% 作为场景上限。达到上限还放不下时，由 Table 容器横滚，表头保持单行完整，右侧操作列固定且可达。[尺寸与滚动算例](https://supply-chain-pds.zjhyydg.com/patterns/workbench-details/#表格弹窗宽度与横滚)。
+- 表格按列对齐，排序保留列宽，固定列和表头在滚动时保持可用。根据是否带图、是否在弹窗内选择明细密度。确实截断时才显示全文提示。参照 [Table 明细表布局](https://supply-chain-pds.zjhyydg.com/components/table/#明细表布局)。
+- 表格弹窗先随可读列宽与内容区内边距增宽。达到场景和视口约束下的实际宽度上限仍放不下时，才在表格内横滚，并保持右侧操作可达。参照 [Dialog 表格弹窗宽度与横滚](https://supply-chain-pds.zjhyydg.com/components/dialog/#表格弹窗宽度与横滚)。
 - 必须在操作前知道的条件、影响或填法直接写在附近。补充解释选 Tooltip，含结构化内容或轻量操作选 Popover，提交结果按任务选择 Message 或 Notification。指标说明贴所属标题，写清对象和判定范围。
 - 模态容器按标题、可滚动内容区、操作区组织。遮罩覆盖整个浏览器可视区域，隐藏背景滚动条并锁定背景滚动，保留原滚动位置和布局空间，确保页面内容与固定顶栏不横跳。弹窗内正文和表格仍可滚动。嵌套时，关闭最后一层才恢复背景滚动条及滚动能力。参照 [Dialog 模态浮层通用标准](https://supply-chain-pds.zjhyydg.com/components/dialog/#模态浮层通用标准)。阅读型长列表优先定位标题，编辑型先到首个可填字段。关闭后把焦点交还原触发处；列表内编辑回来定位该行。按任务安排禁用、加载、空数据、筛选无结果与错误。
 - 表单焦点用现有 1px 内描边颜色；其他控件沿用自身键盘可见状态。Tab 顺序符合阅读和操作路径。键盘用户也能打开提示、操作及关闭浮层。鼠标与键盘的反馈均遵循组件定义。
 
-参考[焦点与键盘](https://supply-chain-pds.zjhyydg.com/foundation/focus/)及[明细与异常跟进](https://supply-chain-pds.zjhyydg.com/patterns/workbench-details/)。
+参考[焦点与键盘](https://supply-chain-pds.zjhyydg.com/foundation/focus/)、[Link 页内模块定位](https://supply-chain-pds.zjhyydg.com/components/link/#页内模块定位)与 [Pagination 表格分页](https://supply-chain-pds.zjhyydg.com/components/pagination/#表格分页)。
 
 ## 5. 组件选用
 
