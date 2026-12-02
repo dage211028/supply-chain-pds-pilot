@@ -8,8 +8,10 @@ AI 按本页执行通用的页面设计与 Demo 规则。遇到工作台、筛�
 | --- | --- |
 | 需求还需要拆成可评审的页面规格 | [六层任务规格](https://supply-chain-pds.zjhyydg.com/playhook/task-spec/) |
 | 需要决定页面结构或组件组合 | [结构与组件选用](https://supply-chain-pds.zjhyydg.com/playhook/design-decisions/) |
-| 设计工作台、指标、筛选和下钻 | [数据工作台模式](https://supply-chain-pds.zjhyydg.com/playhook/data-workbench/)及[场景规则](https://supply-chain-pds.zjhyydg.com/playhook/scenario-rules/) |
-| 跟进异常或验收页面 | [异常跟进模式](https://supply-chain-pds.zjhyydg.com/playhook/exception-followup/)及[验收清单与正反例](https://supply-chain-pds.zjhyydg.com/playhook/acceptance/) |
+| 确定数据页面的区域顺序 | [Layout 的区域顺序](https://supply-chain-pds.zjhyydg.com/components/layout/#数据页面的区域顺序) |
+| 定义筛选、指标或下钻 | [筛选生命周期](https://supply-chain-pds.zjhyydg.com/playhook/scenario-rules/#筛选生命周期)、[指标契约](https://supply-chain-pds.zjhyydg.com/playhook/scenario-rules/#指标契约)或[下钻契约](https://supply-chain-pds.zjhyydg.com/playhook/scenario-rules/#下钻契约) |
+| 设计编辑、保存反馈与返回 | [编辑、保存与返回](https://supply-chain-pds.zjhyydg.com/playhook/scenario-rules/#编辑保存与返回) |
+| 验收页面与交互 | [验收清单与正反例](https://supply-chain-pds.zjhyydg.com/playhook/acceptance/) |
 
 [查看设计实践全部细则](https://supply-chain-pds.zjhyydg.com/playhook/)
 
