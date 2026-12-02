@@ -2,7 +2,16 @@
 
 用这份规则生成或调整江南布衣供应链 PC 界面 Demo。把需求、目标页面和现有 Demo 一起交给 AI。文中的尺寸以 px 表示。组件的状态、尺寸、API 和示例以各自的文档为准。
 
-> AI规则说明如何生成或调整界面 Demo。若要查找可复用的场景规则、页面模式、任务规格模板和验收案例，或把项目实践沉淀为规则，请从[设计实践](https://supply-chain-pds.zjhyydg.com/playhook/)进入。
+AI 按本页执行通用的页面设计与 Demo 规则。遇到工作台、筛选下钻或异常处理等具体任务，继续读取下方对应细则。设计人员可沿同一入口查阅规则，用可操作的 Demo 审核结果。
+
+| 当前任务 | 继续阅读 |
+| --- | --- |
+| 需求还需要拆成可评审的页面规格 | [六层任务规格](https://supply-chain-pds.zjhyydg.com/playhook/task-spec/) |
+| 需要决定页面结构或组件组合 | [结构与组件选用](https://supply-chain-pds.zjhyydg.com/playhook/design-decisions/) |
+| 设计工作台、指标、筛选和下钻 | [数据工作台模式](https://supply-chain-pds.zjhyydg.com/playhook/data-workbench/)及[场景规则](https://supply-chain-pds.zjhyydg.com/playhook/scenario-rules/) |
+| 跟进异常或验收页面 | [异常跟进模式](https://supply-chain-pds.zjhyydg.com/playhook/exception-followup/)及[验收清单与正反例](https://supply-chain-pds.zjhyydg.com/playhook/acceptance/) |
+
+[查看设计实践全部细则](https://supply-chain-pds.zjhyydg.com/playhook/)
 
 ## 1. 先确定页面和任务
 
