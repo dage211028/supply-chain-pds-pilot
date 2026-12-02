@@ -41,7 +41,9 @@ AI 按本页执行通用的页面设计与 Demo 规则。遇到工作台、筛�
 | 重要标题、主题墨色、主数据 | `text-strong` · `#111111` |
 | 标题、列表标题 | `text-title` · `#262626` |
 | 正文 | `text-primary` · `#434343` |
-| 次级正文、普通链接 | `text-secondary` / `link.default` · `#595959` |
+| 次级正文 | `text-secondary` · `#595959` |
+| 供应链常规链接 | `link.default` · `#595959`。查看详情、进入列表和普通帮助沿用灰色。 |
+| 特殊说明链接 | Info · `#4263A0`。需要单独提醒用户查看的规则、口径或格式说明用蓝色。 |
 | 辅助说明、弱化信息、输入占位 | `text-tertiary` · `#8C8C8C` |
 | 异常或风险 / 跟进或警示 / 完成或按时 / 明确信息与操作 | Danger `#A3383D` / Warning `#B77928` / Success `#4F7754` / Info `#4263A0` |
 
@@ -89,7 +91,7 @@ AI 按本页执行通用的页面设计与 Demo 规则。遇到工作台、筛�
 | 需要做什么 | 使用组件 |
 | --- | --- |
 | 执行保存、提交、确认、取消或打开任务 | [Button](https://supply-chain-pds.zjhyydg.com/components/button/) |
-| 去另一个页面、资源或页内位置 | [Link](https://supply-chain-pds.zjhyydg.com/components/link/) |
+| 去另一个页面、资源或页内位置 | [Link](https://supply-chain-pds.zjhyydg.com/components/link/)，见[链接颜色怎么选](https://supply-chain-pds.zjhyydg.com/components/link/#链接颜色怎么选)。 |
 | 补充可识别的图形、状态或操作符号 | [Icon](https://supply-chain-pds.zjhyydg.com/components/icon/) |
 | 搭页面头部、侧栏、内容区与底部 | [Layout](https://supply-chain-pds.zjhyydg.com/components/layout/) |
 | 排列共享列宽和跨栏区块 | [Grid](https://supply-chain-pds.zjhyydg.com/components/grid/) |
